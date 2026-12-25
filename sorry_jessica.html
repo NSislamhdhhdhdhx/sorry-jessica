@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I'm Sorry, Jessica ❤️</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;overflow-x:hidden;font-family:Georgia,serif;color:#66384b;
+    background:radial-gradient(circle at top,#fff8fb 0,#ffe8f0 48%,#ffd8e6 100%);
+    display:grid;place-items:center;padding:24px}
+  .hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+  .heart{position:absolute;bottom:-40px;opacity:0;animation:floatUp linear infinite;color:#f16b98}
+  @keyframes floatUp{0%{transform:translateY(0) rotate(0);opacity:0}12%{opacity:.75}100%{transform:translateY(-115vh) rotate(35deg);opacity:0}}
+  .card{position:relative;width:min(100%,460px);text-align:center;padding:34px 25px 30px;border:1px solid #ffffffb8;
+    border-radius:28px;background:#ffffffc9;box-shadow:0 18px 55px #b85c7b26;backdrop-filter:blur(8px)}
+  .eyebrow{font:700 11px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#d16a8b}
+  h1{font-size:clamp(34px,9vw,48px);line-height:1.05;margin:12px 0 8px;color:#b94770}
+  .name{font-style:italic;color:#873b5c}
+  .subtitle{font:15px/1.6 Arial,sans-serif;color:#85596a;margin:12px auto 22px;max-width:330px}
+  .envelope-wrap{height:180px;display:grid;place-items:center;margin:8px 0 18px}
+  .envelope{position:relative;width:190px;height:122px;border:0;background:transparent;cursor:pointer;filter:drop-shadow(0 10px 10px #b9477030);transition:transform .25s}
+  .envelope:hover{transform:translateY(-5px) scale(1.03)}
+  .env-back{position:absolute;inset:0;background:#f6a9c1;border-radius:9px}
+  .env-front{position:absolute;inset:0;background:#fbd0dc;clip-path:polygon(0 100%,0 0,50% 58%,100% 0,100% 100%);border-radius:9px}
+  .flap{position:absolute;top:0;left:0;width:100%;height:68%;background:#f7b7ca;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .65s;z-index:3}
+  .seal{position:absolute;z-index:4;left:calc(50% - 18px);top:43px;width:36px;height:36px;border-radius:50%;background:#d94e7c;color:white;display:grid;place-items:center;font:20px Arial}
+  .letter{position:absolute;z-index:2;left:12px;right:12px;bottom:9px;height:94px;background:#fffafc;border-radius:5px;display:grid;place-items:center;color:#b94770;font:italic 17px Georgia;transition:transform .7s,bottom .7s}
+  .opened .flap{transform:rotateX(180deg);z-index:1}
+  .opened .letter{transform:translateY(-83px);bottom:20px}
+  .hint{font:12px Arial,sans-serif;color:#b36a82;margin-top:-2px}
+  .message{display:none;text-align:left;background:#fff7fa;border:1px solid #f8d5e0;border-radius:18px;padding:19px 18px;margin:18px 0;color:#704456;font:15px/1.75 Arial,sans-serif;animation:fade .6s ease}
+  .message.show{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+  .message strong{color:#b94770}
+  .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+  button.action{border:0;border-radius:999px;padding:13px 20px;font:700 14px Arial,sans-serif;cursor:pointer;transition:transform .2s}
+  button.action:active{transform:scale(.96)}
+  .primary{background:#d94e7c;color:white;box-shadow:0 7px 16px #d94e7c38}
+  .secondary{background:#fff;color:#a34c6a;border:1px solid #f1c3d2!important}
+  .response{min-height:24px;margin:14px 0 0;font:italic 14px Arial,sans-serif;color:#b94770}
+  .footer{margin-top:20px;font:11px Arial,sans-serif;letter-spacing:1px;color:#c18498}
+  @media(max-width:380px){.card{padding:28px 18px}.subtitle{font-size:14px}}
+</style>
+</head>
+<body>
+<div class="hearts" id="hearts"></div>
+<main class="card">
+  <div class="eyebrow">A little note from my heart</div>
+  <h1>I'm Sorry,<br><span class="name">Jessica</span> ❤️</h1>
+  <p class="subtitle">Some words are easier to write when they come straight from the heart.</p>
+
+  <div class="envelope-wrap">
+    <button class="envelope" id="envelope" aria-label="Open the letter">
+      <span class="env-back"></span>
+      <span class="letter">For you, Jessica 💌</span>
+      <span class="env-front"></span>
+      <span class="flap"></span>
+      <span class="seal">♥</span>
+    </button>
+  </div>
+  <div class="hint" id="hint">Tap the envelope to open your letter</div>
+
+  <section class="message" id="message">
+    <strong>My dear Jessica,</strong><br><br>
+    I'm truly sorry if I hurt you. I never want my words or actions to make you feel unappreciated.
+    I know that saying sorry is only the beginning, and I want to understand your feelings and do better.
+    You matter to me, and so does your peace. I won't ask you to forget how you felt — I only hope
+    you'll let me show you, with patience and care, that I'm willing to do better.<br><br>
+    <strong>I'm sorry, my love. ❤️</strong>
+    <div class="actions">
+      <button class="action primary" id="forgive">It's okay ❤️</button>
+      <button class="action secondary" id="time">I need a little time</button>
+    </div>
+    <div class="response" id="response" aria-live="polite"></div>
+  </section>
+  <div class="footer">MADE WITH LOVE · JUST FOR JESSICA</div>
+</main>
+<script>
+  const envelope=document.getElementById('envelope');
+  const message=document.getElementById('message');
+  envelope.addEventListener('click',()=>{
+    envelope.classList.add('opened');
+    message.classList.add('show');
+    document.getElementById('hint').textContent='A little message, just for you 💗';
+    setTimeout(()=>message.scrollIntoView({behavior:'smooth',block:'nearest'}),180);
+  });
+  document.getElementById('forgive').addEventListener('click',()=>{
+    document.getElementById('response').textContent='Sending you the biggest hug. Thank you for hearing me. ❤️';
+    burst();
+  });
+  document.getElementById('time').addEventListener('click',()=>{
+    document.getElementById('response').textContent='Take all the time you need. I’ll respect that. 🤍';
+  });
+  const heartBox=document.getElementById('hearts');
+  for(let i=0;i<20;i++){
+    const h=document.createElement('span');h.className='heart';h.textContent=['♥','♡','❤'][i%3];
+    h.style.left=(Math.random()*100)+'%';h.style.animationDuration=(8+Math.random()*9)+'s';
+    h.style.animationDelay=(-Math.random()*15)+'s';h.style.fontSize=(13+Math.random()*19)+'px';heartBox.appendChild(h);
+  }
+  function burst(){
+    for(let i=0;i<18;i++){
+      const h=document.createElement('span');h.textContent='❤';h.style.cssText=
+        `position:fixed;left:${40+Math.random()*20}%;top:${40+Math.random()*20}%;z-index:9;color:#e85c8b;font-size:${16+Math.random()*20}px;pointer-events:none;transition:all 1.2s ease;`;
+      document.body.appendChild(h);
+      requestAnimationFrame(()=>{h.style.transform=`translate(${(Math.random()-.5)*300}px,${-80-Math.random()*220}px) rotate(${Math.random()*100-50}deg)`;h.style.opacity='0'});
+      setTimeout(()=>h.remove(),1300);
+    }
+  }
+</script>
+</body>
+</html>
